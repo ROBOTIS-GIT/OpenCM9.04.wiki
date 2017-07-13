@@ -1,8 +1,7 @@
 ###### [[Home]]
 ###### [[Hardware|Hardware_Specification]]
- - [Specification](https://github.com/ROBOTIS-GIT/OpenCR/wiki/Hardware_Specification#specification)
- - [Downloads](https://github.com/ROBOTIS-GIT/OpenCR/wiki/Hardware_Specification#downloads)
- - [Pin Specification](https://github.com/ROBOTIS-GIT/OpenCR/wiki/Hardware_Specification#pin-specification)
+ - [Specification](https://github.com/ROBOTIS-GIT/OpenCM9.04/wiki/Hardware_Specification#specification)
+ - [Pin Specification](https://github.com/ROBOTIS-GIT/OpenCM9.04/wiki/Hardware_Specification#pin-specification)
 
 ###### Arduino
  * [[Install in Linux|Arduino_Setup_Linux]]
