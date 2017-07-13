@@ -13,7 +13,7 @@ Download the latest version of Arduino IDE from the official arduino homepage, a
 
 https://www.arduino.cc/en/Main/Software
 
-### Install OpenCR Board 
+### Install OpenCM9.04 Board 
 
 After Arduino IDE is run, click File → Preferences in the top menu of the IDE. When the Preferences window appears, copy and paste following link to the Additional Boards Manager URLs textbox. (This step may take about 20 min.)
 
