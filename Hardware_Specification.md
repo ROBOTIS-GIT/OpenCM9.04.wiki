@@ -33,3 +33,19 @@
 ## Piin Map 
 
 ![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/opencm9.04_9.png)
+
+
+Name             | Arduino Pin   | 
+---              | ---           | 
+Serial/SerialUSB | USB Port      | 
+Serial1          | D11, D12      | 
+Serial2          | A4,  A5       | 
+Serial3          | D24, D25      | 
+SPI1             | A1, A6, A7    | 
+SPI2             | D19, D20, D21 | 
+PWM              | A2 ~ D14      |
+ADC              | A0 ~ A9       |
+LED              | D14           |
+EXTI             | A0 ~ D25      |
+I2C              | D24, D25      |
+BUTTON           | D23           |
