@@ -1,4 +1,4 @@
-## 각부 명칭
+## Overview
 
 ![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/9.04_map.jpg)
 
@@ -9,7 +9,7 @@
    * LBS-04 리튬 이온 배터리 2개를 직렬 연결하는 커넥터 입니다. 배터리를 2개 직렬 연결한 상태에서 충전할 경우 쇼트위험이 있으므로 반드시 보드와 연결을 분리해서 충전해주세요.
 
 
-## 주요 사양 
+## Specification 
 
   * CPU : STM32F103CB (ARM Cortex-M3)
   * Operation Voltage : 5V~16V
@@ -30,6 +30,6 @@
 
 
 
-## 입출력 I/O 헤더 
+## Piin Map 
 
 ![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/opencm9.04_9.png)
