@@ -19,6 +19,7 @@
  * [[BUZZER|arduino_examples_buzzer]]
  * [[PWM|arduino_examples_pwm]]
  * [[EEPROM|arduino_examples_eeprom]]
+ * [[SERVO|arduino_examples_servo]]
  * [[SD CARD|arduino_examples_sdcard]]
 
 
