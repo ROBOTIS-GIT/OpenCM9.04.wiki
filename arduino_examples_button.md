@@ -10,7 +10,7 @@ There is one Push switche in OpenCM9.04. The pin number is defined as below, so 
 
 
 It is a code that outputs the button input status in serial.
-In order to use the built-in buttons, you need to set the port to pull-up.
+In order to use the built-in buttons, you need to set the port to pull-down.
 
 ```C++
 void setup(){
