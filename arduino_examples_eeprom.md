@@ -6,9 +6,9 @@ It is the EEPROM library test of OpenCM9.04 board.
 ## Test
 
 OpenCM9.04 does not have EEPROM memory, so it emulates a part of flash memory built in STM32F103 into EEPROM. The method of emulation was provided by ST as an example.
-The area used as EEPROM is 0x0801F800 ~ 0x08020000 as shown below. Two sectors are used.
+The area used as EEPROM is 0x0801F800 ~ 0x08020000 (2KBytes) as shown below. Two sectors are used.
 
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCR/ex_eeprom_01.png?raw=true)
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/memory_map.png)
 
 32 bits are used to store one data, the lower 16 bits are the data to be stored, and the upper 16 bits indicate the address of the corresponding data. When storing data, it is always stored in the new location. When you use one page while saving the data, only the latest values ​​from the saved page are copied to the new page and the existing page is deleted.
 As a result, the number of flash memory erasures is reduced, thereby increasing the write-through life.
