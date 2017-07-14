@@ -4,8 +4,8 @@
  - [Compiler Settings](#compiler-settings)
  - [Install the Arduino IDE](#install-the-arduino-ide)
  - [Run the Arduino IDE](#run-the-arduino-ide)
- - [Porting the OpenCM9.04 board to the Arduino IDE](#porting-the-opencm9.04-board-to-the-arduino-ide)
- - [Install the OpenCM9.04 package via Boards Manager](#install-the-opencm9.04-package-via-boards-manager)
+ - [Porting the OpenCM9.04 board to the Arduino IDE](#porting-the-opencm904-board-to-the-arduino-ide)
+ - [Install the OpenCM9.04 package via Boards Manager](#install-the-opencm904-package-via-boards-manager)
 
 ***
 
