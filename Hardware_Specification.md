@@ -28,6 +28,9 @@
   * Dynamixel TTL Bus 3pin : 4
   * SIZE : 27mm X 66.5mm
 
+## Memory Map
+
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/memory_map.png)
 
 
 ## Pin Map 
