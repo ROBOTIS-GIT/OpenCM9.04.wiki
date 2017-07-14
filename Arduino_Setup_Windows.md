@@ -1,7 +1,7 @@
 ## Install Virtual COM Port Driver
 To use OpenCM9.04's USB port as a serial port in Windows, you need a USB CDC driver. You can install the USB driver as follows.
 
-- [[Install Driver]]
+- [[Install Windows Driver]]
 
 
 
