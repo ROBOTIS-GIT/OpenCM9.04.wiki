@@ -1,24 +1,22 @@
 ## 개요
-MS5540S는 수압을 측정할 수 있는 센서로 수압을 측정함으로써 물속에서 깊이를 계산할 수 있다. SPI통신을 이용한다. 
+MPU6050은 가속도 3축/자이로 3축으로 구성된 센서이다. MPU6050 내부에 DMP라는 전용 프로세서를 이용하면 Roll/Pitch/Yaw를 구하기 위한 센서퓨전 처리를 MPU6050 자체적으로 수행하기 때문에 빠른 처리가 가능한다. 
 
 ## 회로연결
 
-MS5540S|OpenCM9.04|비고|
+MPU6050|OpenCM9.04|비고|
 ---|---|---|
-VCC|3.3V||
+VCC|5V||
 GND|GND||
-MCLK|D13|32.768Khz|
-DIN|A7|MOSI|
-DOUT|A6|MISO|
-SCLK|A1|SCK|
-
+SCL|D24|I2C2|
+SDA|D25|I2C2|
+INT|A2||
 
 
 ## 아두이노 코드
-OpenCM9.04의 SPI1을 사용하고 MS5540S 센서의 MCLK에는 32.768Khz의 클럭을 입력해야 한다. OpenCM9.04의 PWM 핀의 주파수를 조정할 수 있는 analogWriteFreq 함수를 사용하여 32.768Khz의 클럭을 발생 시킨다. 
+MPU6050의 DMP 기능을 활성화 하고 50ms 마다 Roll/Pitch/Yaw값을 시리얼로 출력한다. 전체 소스코드는 아래 링크에서 다운받는다.
 
 - 소스코드 다운로드 링크 
-  - 
+  - https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Exam_MPU6050.zip
 
 ```C++
 #include "mpu.h"
