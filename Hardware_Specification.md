@@ -30,7 +30,7 @@
 
 
 
-## Piin Map 
+## Pin Map 
 
 ![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/opencm9.04_9.png)
 
@@ -54,3 +54,29 @@ BUTTON           | D23           ||
 5PIN #3          | D0, D10, D11  ||
 5PIN #4          | D1, D12, D13  ||
 4PIN UART        | D1, D12, D13  | Serial2 |
+
+## Pin Definition
+
+'''
+#define LED_BUILTIN             14
+
+#define BOARD_BUTTON_PIN        23  //PC15
+#define BOARD_LED_PIN           14  //PB9
+
+#define BOARD_USART1_TX_PIN     11  //D9(PA9)
+#define BOARD_USART1_RX_PIN     12  //D10(PA10)
+#define BOARD_USART2_TX_PIN     4   //D2 (PA2)
+#define BOARD_USART2_RX_PIN     5   //D3 (PA3)
+#define BOARD_USART3_TX_PIN     24  //D24 (PB10)
+#define BOARD_USART3_RX_PIN     25  //D25 (PB11)
+
+#define BOARD_SPI1_NSS_PIN      0   //D10 (PA4)
+#define BOARD_SPI1_MOSI_PIN     7   //D11 PA7
+#define BOARD_SPI1_MISO_PIN     6   //D12 PA6
+#define BOARD_SPI1_SCK_PIN      1   //D13 PA5
+#define BOARD_SPI2_NSS_PIN      18  //D26 PB12
+#define BOARD_SPI2_MOSI_PIN     21  //D29 PB15
+#define BOARD_SPI2_MISO_PIN     20  //D28 PB14
+#define BOARD_SPI2_SCK_PIN      19  //D27 PB13
+
+'''
