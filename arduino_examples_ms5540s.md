@@ -15,7 +15,7 @@ SCLK|A1|SCK|
 
 
 ## 아두이노 코드
-SD라이브러리에서 cardInfo 예제이며 SD카드 초기화 후에 파일 리스트를 출력한다. OpenCM9.04의 SPI1을 사용하고 CS핀은 4번을 사용하는데 회로를 변경하면 해당 번호로 변경하면 된다.
+OpenCM9.04의 SPI1을 사용하고 MS5540S 센서의 MCLK에는 32.768Khz의 클럭을 입력해야 한다. OpenCM9.04의 PWM 핀의 주파수를 조정할 수 있는 analogWriteFreq 함수를 사용하여 32.768Khz의 클럭을 발생 시킨다. 
 
 ```C++
 #include <SPI.h>
