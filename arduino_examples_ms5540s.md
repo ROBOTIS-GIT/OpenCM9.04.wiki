@@ -1,13 +1,16 @@
 ## 개요
-아두이노 IDE에는 기본적으로 SPI 라이브러리를 이용한 SD카드 제어 라이브러리가 포함되어 있다. OpenCM9.04는 기본 SD 라이브러리를 지원하고 있다. 
+MS5540S는 수압을 측정할 수 있는 센서로 수압을 측정함으로써 물속에서 깊이를 계산할 수 있다. SPI통신을 이용한다. 
 
 ## 회로연결
 
-- OpenCM9.04 SPI 포트 
-![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/opencm9.04_9.png)
-
-- SD 카드 연결
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/sdcard_bb.png)
+MS5540S|OpenCM9.04|비고|
+---|---|---|
+VCC|3.3V||
+GND|GND||
+MCLK|D13|32.768Khz|
+DIN|A7|MOSI|
+DOUT|A6|MISO|
+SCLK|A1|SCK|
 
 
 
