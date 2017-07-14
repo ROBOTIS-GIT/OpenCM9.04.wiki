@@ -8,7 +8,6 @@
  * [[Install in Linux|Arduino_Setup_Linux]]
  * [[Install in Mac|Arduino_Setup_Mac]]
  * [[Install in Windows|Arduino_Setup_Windows]]
- * [[Pin Map|Arduino_PinMap]]
  * [Pin Map](https://github.com/ROBOTIS-GIT/OpenCM9.04/wiki/Hardware_Specification#pin-map)
 
 
