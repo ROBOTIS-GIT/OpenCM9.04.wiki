@@ -4,13 +4,10 @@
 ## 회로연결
 
 - OpenCM9.04 SPI 포트 
-
-![](https://http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/opencm9.04_9.png)
+![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/opencm9.04_9.png)
 
 - SD 카드 연결
-
-![](https://https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/sdcard_bb.png)
-
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/sdcard_bb.png)
 
 
 
