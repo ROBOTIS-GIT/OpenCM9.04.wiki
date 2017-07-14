@@ -21,312 +21,166 @@ OpenCM9.04의 SPI1을 사용하고 MS5540S 센서의 MCLK에는 32.768Khz의 클
   - 
 
 ```C++
-#include <SPI.h>
+#include "mpu.h"
 
 
-float water_depth;
-float water_temp;
+MPU6050 mpu;
 
 
-void ms5540s_reset();
-void ms5540s_setup();
-void ms5540s_loop();
-
-
-void setup() {
-  // put your setup code here, to run once:
+void setup() 
+{
   Serial.begin(115200);
-  ms5540s_setup();
+  
+  dmpDataReady();
+  dmp_setup();
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-  static uint32_t pre_time[2];
+void loop() 
+{
+  static uint32_t tTime[4];
  
   
-  if( (millis() - pre_time[0]) >= 10 )
+  dmp_loop();
+      
+  if( (millis() - tTime[2]) >= 50 )
   {
-    pre_time[0] = millis();
-    ms5540s_loop();
-  }
-
-  if( (millis() - pre_time[1]) >= 100 )
-  {
-    pre_time[1] = millis();
-    Serial.print(water_depth);
-    Serial.print(" m\t");
-    Serial.print(water_temp);
-    Serial.println(" 'C");       
+    tTime[2] = millis();
+    Serial.print("roll : ");
+    Serial.print(String(roll, 2));
+    Serial.print("  pitch : ");
+    Serial.print(String(pitch, 2));
+    Serial.print("  yaw : ");
+    Serial.println(String(yaw, 2));
   }  
 }
 
 
 
 
-////////////////////////////////////////////
-// MS5540S
-////////////////////////////////////////////
 
-#define FRESH_WATER  1000.0 // [kg/m^3] 
-#define SEA_WATER    1030.0 // [kg/m^3]
-
-
-const int clock = 13;
-
-const float water_type = SEA_WATER;
-const int get_interval = 35;
-static int ms5540s_state = 0;
-
-float g;
-float latitude = 37.0;
-float lat_rad = ((37.0/57.29578) * PI / 180);
-float x = sin(lat_rad)*sin(lat_rad);
-
-
-
+////////////////////////////////////////
+//        IMU
+/////////////////////////////////////////
 /*---------------------------------------------------------------------------
-     TITLE   : ms5540s_reset
+     TITLE   : dmpDataReady
      WORK    : 
      ARG     : void
      RET     : void
 ---------------------------------------------------------------------------*/
-void ms5540s_reset() //this function keeps the sketch a little shorter
-{
- SPI.setDataMode(SPI_MODE0);
- SPI.transfer(0x15);
- SPI.transfer(0x55);
- SPI.transfer(0x40);
+void dmpDataReady() {
+    mpuInterrupt = true;
 }
 
 /*---------------------------------------------------------------------------
-     TITLE   : ms5540s_setup
+     TITLE   : dmp_setup
      WORK    : 
      ARG     : void
      RET     : void
 ---------------------------------------------------------------------------*/
-void ms5540s_setup() {
- SPI.begin(); //see SPI library details on arduino.cc for details
- SPI.setBitOrder(MSBFIRST);
- SPI.setClockDivider(SPI_CLOCK_DIV32); //divide 16 MHz to communicate on 500 kHz
- pinMode(clock, OUTPUT);
- analogWriteFreq(clock, 32768);
- delay(100);
+void dmp_setup() {
+    I2Cdev::begin(400);
+ 
+    // initialize device
+    Serial.println(F("Initializing I2C devices..."));
+    mpu.initialize();
+    pinMode(INTERRUPT_PIN, INPUT);
+
+    // verify connection
+    Serial.println(F("Testing device connections..."));
+    Serial.println(mpu.testConnection() ? F("MPU6050 connection successful") : F("MPU6050 connection failed"));
+
+    // wait for ready
+    Serial.println(F("\nSend any character to begin DMP programming and demo: "));
+  //  while (Serial.available() && Serial.read()); // empty buffer
+  //  while (!Serial.available());                 // wait for data
+  //  while (Serial.available() && Serial.read()); // empty buffer again
+
+    // load and configure the DMP
+    Serial.println(F("Initializing DMP..."));
+    devStatus = mpu.dmpInitialize();
+
+    // supply your own gyro offsets here, scaled for min sensitivity
+    //mpu.setXGyroOffset(220);
+    //mpu.setYGyroOffset(76);
+    //mpu.setZGyroOffset(-85);
+    //mpu.setZAccelOffset(1788); // 1688 factory default for my test chip
+
+    // make sure it worked (returns 0 if so)
+    if (devStatus == 0) {
+        // turn on the DMP, now that it's ready
+        Serial.println(F("Enabling DMP..."));
+        mpu.setDMPEnabled(true);
+
+        // enable Arduino interrupt detection
+        Serial.println(F("Enabling interrupt detection (Arduino external interrupt 0)..."));
+        attachInterrupt(digitalPinToInterrupt(INTERRUPT_PIN), dmpDataReady, RISING);
+        mpuIntStatus = mpu.getIntStatus();
+
+        // set our DMP Ready flag so the main loop() function knows it's okay to use it
+        Serial.println(F("DMP ready! Waiting for first interrupt..."));
+        dmpReady = true;
+
+        // get expected DMP packet size for later comparison
+        packetSize = mpu.dmpGetFIFOPacketSize();
+    } else {
+        // ERROR!
+        // 1 = initial memory load failed
+        // 2 = DMP configuration updates failed
+        // (if it's going to break, usually the code will be 1)
+        Serial.print(F("DMP Initialization failed (code "));
+        Serial.print(devStatus);
+        Serial.println(F(")"));
+    }
 }
 
 /*---------------------------------------------------------------------------
-     TITLE   : ms5540s_loop
+     TITLE   : dmp_loop
      WORK    : 
      ARG     : void
      RET     : void
 ---------------------------------------------------------------------------*/
-void ms5540s_loop()
-{
-  static uint32_t tTime;
+void dmp_loop() {
+    // if programming failed, don't try to do anything
+    if (!dmpReady) return;
 
-  unsigned int word1 = 0;
-  unsigned int word11 = 0;
-  unsigned int word2 = 0;
-  unsigned int word3 = 0;
-  byte word22 = 0;
-  byte word33 = 0;
-  unsigned int word4 = 0;
-  byte word44 = 0;
-  static long c1;
-  static long c2;
-  static long c3;
-  static long c4;
-  static long c5;
-  static long c6;
-  unsigned int presMSB = 0; //first byte of value
-  unsigned int presLSB =0; //last byte of value
-  static unsigned int D1 = 0;
-  unsigned int tempMSB = 0; //first byte of value
-  unsigned int tempLSB = 0; //last byte of value
-  static unsigned int D2 = 0;
-  long UT1 = 0;
-  long dT = 0;
-  long TEMP = 0;
-  long OFF = 0;
-  long SENS = 0;
+    // wait for MPU interrupt or extra packet(s) available
+    if (!mpuInterrupt && fifoCount < packetSize) return;
 
-  float p;
-  static long PCOMP = 0;
-  static long PCOMP2 = 0;
-  static long PH2 = 0;
-  static float TEMPREAL = 0;
-  static float DEPTH = 0;
+    // reset interrupt flag and get INT_STATUS byte
+    mpuInterrupt = false;
+    mpuIntStatus = mpu.getIntStatus();
 
-  long dT2 = 0;
-  static float TEMPCOMP = 0;
+    // get current FIFO count
+    fifoCount = mpu.getFIFOCount();
 
-  bool ret = false;
+    // check for overflow (this should never happen unless our code is too inefficient)
+    if ((mpuIntStatus & 0x10) || fifoCount == 1024) {
+        // reset so we can continue cleanly
+        mpu.resetFIFO();
+      //  Serial.println(F("FIFO overflow!"));
 
-//////////////////////////////////////////
-  switch( ms5540s_state )
-  {
-    case 0:      
-      analogWrite (clock, 128) ;
-      ms5540s_reset();//resets the sensor - caution: afterwards mode = SPI_MODE0!
-      //Calibration word 1
-      word1 = 0;
-      word11 = 0;
-      SPI.transfer(0x1D); //send first byte of command to get calibration word 1
-      SPI.transfer(0x50); //send second byte of command to get calibration word 1
-      SPI.setDataMode(SPI_MODE1); //change mode in order to listen
-      word1 = SPI.transfer(0x00); //send dummy byte to read first byte of word
-      word1 = word1 << 8; //shift returned byte
-      word11 = SPI.transfer(0x00); //send dummy byte to read second byte of word
-      word1 = word1 | word11; //combine first and second byte of word
-      ms5540s_reset();//resets the sensor
-      //Calibration word 2; see comments on calibration word 1
-      word2 = 0;
-      word22 = 0;
-      SPI.transfer(0x1D);
-      SPI.transfer(0x60);
-      SPI.setDataMode(SPI_MODE1);
-      word2 = SPI.transfer(0x00);
-      word2 = word2 <<8;
-      word22 = SPI.transfer(0x00);
-      word2 = word2 | word22;
-      ms5540s_reset();//resets the sensor
-      //Calibration word 3; see comments on calibration word 1
-      word3 = 0;
-      word33 = 0;
-      SPI.transfer(0x1D);
-      SPI.transfer(0x90);
-      SPI.setDataMode(SPI_MODE1);
-      word3 = SPI.transfer(0x00);
-      word3 = word3 <<8;
-      word33 = SPI.transfer(0x00);
-      word3 = word3 | word33;
-      ms5540s_reset();//resets the sensor
-      //Calibration word 4; see comments on calibration word 1
-      word4 = 0;
-      word44 = 0;
-      SPI.transfer(0x1D);
-      SPI.transfer(0xA0);
-      SPI.setDataMode(SPI_MODE1);
-      word4 = SPI.transfer(0x00);
-      word4 = word4 <<8;
-      word44 = SPI.transfer(0x00);
-      word4 = word4 | word44;
-////////////////////////////////////////////////////////////////////
+    // otherwise, check for DMP data ready interrupt (this should happen frequently)
+    } else if (mpuIntStatus & 0x02) {
+        // wait for correct available data length, should be a VERY short wait
+        while (fifoCount < packetSize) fifoCount = mpu.getFIFOCount();
 
-      c1 = (word1 >> 1);
-      c2 = ((word3 & 0x3F) << 6) | ((word4 & 0x3F));
-      c3 = (word4 >> 6);
-      c4 = (word3 >> 6);
-      c5 = (word2 >> 6) | ((word1 & 0x1) << 10);
-      c6 = (word2 & 0x3F);
-      ms5540s_reset();//resets the sensor
-              
-      //Temperature:
-      SPI.transfer(0x0F); //send first byte of command to get temperature value
-      SPI.transfer(0x20); //send second byte of command to get temperature value
+        // read a packet from FIFO
+        mpu.getFIFOBytes(fifoBuffer, packetSize);
+        
+        // track FIFO count here in case there is > 1 packet available
+        // (this lets us immediately read more without waiting for an interrupt)
+        fifoCount -= packetSize;
 
-      tTime = millis();
-      ms5540s_state = 1;
-      break;
+    
+        // display Euler angles in degrees
+        mpu.dmpGetQuaternion(&q, fifoBuffer);
+        mpu.dmpGetGravity(&gravity, &q);
+        mpu.dmpGetYawPitchRoll(ypr, &q, &gravity);
 
-    case 1:
-      if( (millis()-tTime) >= get_interval )
-      {
-        ms5540s_state = 2;
-      }
-      break;
-
-    case 2:
-      SPI.setDataMode(SPI_MODE1); //change mode in order to listen
-      tempMSB = SPI.transfer(0x00); //send dummy byte to read first byte of value
-      tempMSB = tempMSB << 8; //shift first byte
-      tempLSB = SPI.transfer(0x00); //send dummy byte to read second byte of value
-      D2 = tempMSB | tempLSB; //combine first and second byte of value
-      ms5540s_reset();//resets the sensor
-      
-     //Pressure:
-      SPI.transfer(0x0F); //send first byte of command to get pressure value
-      SPI.transfer(0x40); //send second byte of command to get pressure value
-
-      tTime = millis();
-      ms5540s_state = 3;
-      break;
-
-    case 3:
-      if( (millis()-tTime) >= get_interval )
-      {
-        ms5540s_state = 4;
-      }
-      break;
-
-    case 4:
-      SPI.setDataMode(SPI_MODE1); //change mode in order to listen
-      presMSB = SPI.transfer(0x00); //send dummy byte to read first byte of value
-      presMSB = presMSB << 8; //shift first byte
-      presLSB = SPI.transfer(0x00); //send dummy byte to read second byte of value
-      D1 = presMSB | presLSB;
-         
-          
-      UT1 = (c5 * 8) + 20224;   //calculate calibration temperature
-      //calculate actual temperature
-      dT =(D2 - UT1); 
-      TEMP = 200 + ((dT * (c6 + 50))/1024);
-      //TEMP = 20 + (dT * c6);
-      //calculate temperature compensated pressure
-      OFF = (c2*4) + (((c4 - 512) * dT)/4096);
-      SENS = c1 + ((c3 * dT)/1024) + 24576;
-
-      //0.1 mbar resolution
-      PCOMP = ((((((SENS * (D1 - 7168))/16384)- OFF)*10)/32)+(250*10))/10;
-
-      if(PCOMP > 1000)
-      {
-       PH2 = (-5*((PCOMP-1000)*(PCOMP-1000)))/(1<<19);
-      }
-      else
-      {
-        PH2 = 0;
-      }
-      PCOMP2 = PCOMP - PH2;
-
-       // smaller than 1atm (1,013.25 hPa)
-      //if(PCOMP2 < 1013.25) PCOMP2 = 0;
-
-      TEMPREAL = TEMP/10;
-      
-      dT2 = dT - ((dT >> 7 * dT >> 7) >> 3);
-      TEMPCOMP = (200 + (dT2*(c6+100) >>11))/10;
-      
-      if(water_type == FRESH_WATER)
-      {
-        DEPTH = PCOMP2 * 1.019716 / 1000;   // 1000mb = bar
-      }
-      else
-      {
-        g = 9.780318*(1.0 + ((5.2788*1/1000) + 2.36*1/100000 * x)*x) + (1.092*1/1000000*PCOMP2);
-        DEPTH = (((((-1.82*1/1000000000000000)*PCOMP2 + (2.279*1/10000000000))*PCOMP2 - (2.2512*1/100000))*PCOMP2 + 9.72659)*PCOMP2)/g;
-      }  
-
-      water_depth = DEPTH;
-      water_temp  = TEMPCOMP;
-/*
-      Serial.print("Pressure : ");      
-      Serial.print(PCOMP);
-      Serial.println(" mb(millibar)");   
-      Serial.print("Temperature : ");      
-      Serial.print(TEMPCOMP);
-      Serial.println(" 'C");   
-      Serial.print("WaterDepth : ");      
-      Serial.print(DEPTH);
-      Serial.println(" m");   
-      Serial.println();
-*/
-      ret = true;
-      ms5540s_state = 0;
-      break;
-
-    default:
-      ms5540s_state = 0;
-      break;
-  }
+        // store roll, pitch, yaw
+        yaw = ypr[0] * 180/M_PI;
+        roll = ypr[1] * 180/M_PI;
+        pitch = ypr[2] * 180/M_PI;                       
+    }
 }
 ```
