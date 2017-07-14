@@ -1,17 +1,7 @@
 ## Install Virtual COM Port Driver
 To use OpenCM9.04's USB port as a serial port in Windows, you need a USB CDC driver. You can install the USB driver as follows.
 
-### Download driver file
-https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/tools/driver/opencm_driver.zip
-
-### Connect OpenCM 9.04 to your PC.
-However, if you connect with multiple USB devices on a USB hub, avoid as much as possible and recommend a direct connection to a PC as possible. Sometimes the download fails if there is not enough current on the hub.
-![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows3.png)
-
-
-
-
-
+- [[Install Driver]]
 
 
 
