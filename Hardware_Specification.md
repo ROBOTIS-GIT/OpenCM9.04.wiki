@@ -125,3 +125,19 @@ extern const Pin2PortMapArray g_Pin2PortMapArray[]=
     {NULL , 0          ,  NULL,     NO_ADC        , NULL   ,   NO_PWM       , NO_EXTI }
 };
 ```
+
+## Recovery Mode
+
+- 잘못된 펌웨어를 다운로드하여 동작하지 않는 경우에 복구모드를 활용해서 강제로 다운로드 가능합니다.
+이렇게 정상 예제를 다운로드를 한번 하고 나면 복구가 되어서 다시 정상적인 다운로드가 됩니다.
+
+- OpenCM9.04의 User Button을 누른상태에서 USB 케이블로 PC와 직접 연결합니다. 다른 전원 소스는 모두 제거하고 오로지 User Button을 누른 채 USB로만 연결합니다.
+![](http://support.robotis.com/ko/images/product/opencm/904/opencm9.04_26.jpg)
+
+
+- 아래 그림과 같이 복구모드로 진입할 경우 녹색 LED가 계속 켜진상태로 있습니다. 정상적으로 다운로드가 끝나면 보드가 리셋되면서 LED는 꺼집니다.
+![](http://support.robotis.com/ko/images/product/opencm/904/opencm9.04restore2.jpg)
+
+
+
+
