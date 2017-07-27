@@ -11,6 +11,7 @@
 
 - Window8,10의 경우 "시작설정-> 업데이트 복구-> 복구-> 고급시작옵션-> 문제해결-> 고급옵션-> 시작설정-> 다시시작-> 7)드라이버 서명 하지 않음 선택 후 재부팅" 설정 후 관리자 권한으로 설치 하시기 바랍니다.
 - 이전 단계에서 OpenCM 보드와 PC를 연결하면 아래와 같이 장치관리자에서 'ROBOTIS Virtual COM Port' 라는 장치가 나타납니다.
+
 ![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows4.png)
 
 - 그 장치를 선택하고 “마우스 오른쪽 버튼 -> 드라이버 소프트웨어 업데이트”를 실행 합니다.
