@@ -9,7 +9,7 @@ OpenCM9.04 is an open source based control board that supports the Arduino IDE.
 ## Quick Start Guide
 ### Install Arduino IDE
 
-Download the latest version of Arduino IDE from the official arduino homepage, and install it. Currently, the OpenCR will be on service in the version 1.6.5 or later.
+Download the latest version of Arduino IDE from the official arduino homepage, and install it. Currently, the OpenCM9.04 will be on service in the version 1.6.5 or later.
 
 https://www.arduino.cc/en/Main/Software
 
