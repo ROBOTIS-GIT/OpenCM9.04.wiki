@@ -1,7 +1,5 @@
 ## Contents
 
- - [USB port settings](#usb-port-settings)
- - [Compiler Settings](#compiler-settings)
  - [Install the Arduino IDE](#install-the-arduino-ide)
  - [Run the Arduino IDE](#run-the-arduino-ide)
  - [Porting the OpenCM9.04 board to the Arduino IDE](#porting-the-opencm904-board-to-the-arduino-ide)
@@ -12,49 +10,15 @@
 
 
 
-## USB port settings
-Make the OpenCM9.04 USB port be able to upload the Arduino IDE program without root permission.
-```
-wget https://raw.githubusercontent.com/ROBOTIS-GIT/OpenCM9.04/master/99-opencm-cdc.rules
-sudo cp ./99-opencm-cdc.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules
-sudo udevadm trigger
-```
-
-
-## Compiler Settings
-Since the OpenCM9.04 libraries is built for 32 bit platform, 64 bit PC needs the 32 bit compiler relevants for the ArduinoIDE.
-```
-sudo apt-get install libncurses5-dev:i386
-```
-
-
-## Install the Arduino IDE
-
-Download the latest version of Arduino IDE from the official arduino homepage, and install it. Currently, the OpenCR will be on service in the version 1.6.4 or later.
-
-[https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software)
-
-Then, extract the downloaded file to the desired folder and execute the installation file from the terminal. In this case, the example shown below makes the folder tools in the user’s top folder (~/). This folder will act as the Arduino IDE folder.
-```
-cd ~/tools/arduino-1.8.3
-./install.sh
-```
-
-Set the file path of installed Arduino IDE as an absolute path named PATH in the bashrc file. Here recommends to use gedit editor. (Use another editor, if necessary.) Finally, source it to apply the changes.
-```
-gedit ~/.bashrc
-export PATH=$PATH:$HOME/tools/arduino-1.8.3
-source ~/.bashrc
-```
-
 ## Run the Arduino IDE
 
-To run the Arduino IDE on Linux platform, type into the terminal as follows.
-```
-arduino
-```
-![](http://turtlebot3.readthedocs.io/en/latest/_images/ide0.png)
+To run the Arduino IDE on Mac platform, click the Arduino IDE icon as follows.
+
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCR/arduino_mac_01.png?raw=true)
+
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCR/arduino_mac_02.png?raw=true)
+
+
 
 
 ## Porting the OpenCM9.04 board to the Arduino IDE
