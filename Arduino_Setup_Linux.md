@@ -88,7 +88,7 @@ Select Tools → Port → /dev/ttyACM0.
 The value of /dev/ttyACM0 may be different depending on the environment connected to the PC.
 ```
 
-![](http://turtlebot3.readthedocs.io/en/latest/_images/ide6.png)
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_linux_6.png?raw=true)
 
 
 
