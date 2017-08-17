@@ -33,21 +33,21 @@ After Arduino IDE is run, click File → Preferences in the top menu of the IDE.
 
 https://raw.githubusercontent.com/ROBOTIS-GIT/OpenCM9.04/master/arduino/opencm_release/package_opencm9.04_index.json
 
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_linux_1.png?raw=true)
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_mac_1.png?raw=true)
 
 
 ### Install the OpenCM9.04 package via Boards Manager
 Click Tools → Board → Boards Manager.
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_linux_2.png?raw=true)
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_mac_2.png?raw=true)
 
 Type OpenCM9.04 into the textbox to find the OpenCM9.04 by ROBOTIS package. After it finds out, click Install.
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_linux_3.png?raw=true)
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_win_3.png?raw=true)
 
 After the installation, “INSTALLED” will be appeared.
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_linux_4.png?raw=true)
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_mac_4.png?raw=true)
 
 See if OpenCM9.04 Board is now on the list of Tools → Board. Click this to import the OpenCM9.04 Board source.
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_linux_5.png?raw=true)
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_mac_5.png?raw=true)
 
 ### Port setting
 This step shows the port setting for the program uploads. The OpenCM9.04 should be connected to the PC and the OpenCM9.04 via the USB ports.
@@ -57,8 +57,7 @@ Select Tools → Port → /dev/ttyACM0.
 The value of /dev/ttyACM0 may be different depending on the environment connected to the PC.
 ```
 
-![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_linux_6.png?raw=true)
-
+![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/opencm9.04_mac_6.png?raw=true)
 
 
 
