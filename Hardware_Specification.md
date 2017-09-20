@@ -14,13 +14,12 @@
   * CPU : STM32F103CB (ARM Cortex-M3)
   * Operation Voltage : 5V~16V
   * I/O : GPIO 26
-  * Timer : 4 ( 16bit )
-  * Analog In(ADC) : 10 ( 12bit )
+  * Timer : 4 
+  * Analog In(ADC) : 10 
   * Flash : 128 Kbytes
   * SRAM : 20 Kbytes
   * Clock : 72Mhz
   * USB : 1 ( 2.0 Full-Speed ) Micro B type
-  * CAN : 1
   * USART : 3
   * SPI : 2
   * I2C(TWI) : 2
