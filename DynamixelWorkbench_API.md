@@ -1,4 +1,5 @@
 
+## DynamixelWorkbench Class
 
 ```C++
 class DynamixelWorkbench
