@@ -4,9 +4,7 @@
 ```C++
 class DynamixelWorkbench
 {
- private:
-  DynamixelDriver driver_;
-  char dxl_[64];
+ ...
 
  public:
   DynamixelWorkbench();
@@ -29,7 +27,6 @@ class DynamixelWorkbench
   bool goalPosition(uint8_t id, uint16_t goal);
   bool goalSpeed(uint8_t id, int32_t goal);
 
- private:
-  bool setOperatingMode(uint8_t id);  //TODO
+  ...
 };
 ```
