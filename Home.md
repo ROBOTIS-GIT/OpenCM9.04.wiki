@@ -15,6 +15,6 @@ https://www.arduino.cc/en/Main/Software
 
 ### Install OpenCM9.04 Board 
 
-- Install in Linux
-- Install in Mac
-- Install Windows
+ * [[Install in Linux|Arduino_Setup_Linux]]
+ * [[Install in Mac|Arduino_Setup_Mac]]
+ * [[Install in Windows|Arduino_Setup_Windows]]
