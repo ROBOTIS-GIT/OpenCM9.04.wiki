@@ -15,6 +15,6 @@ https://www.arduino.cc/en/Main/Software
 
 ### Install OpenCM9.04 Board 
 
-After Arduino IDE is run, click File → Preferences in the top menu of the IDE. When the Preferences window appears, copy and paste following link to the Additional Boards Manager URLs textbox. (This step may take about 20 min.)
-
-https://raw.githubusercontent.com/ROBOTIS-GIT/OpenCM9.04/master/arduino/opencm_release/package_opencm9.04_index.json
+- Install in Linux
+- Install in Mac
+- Install Windows
