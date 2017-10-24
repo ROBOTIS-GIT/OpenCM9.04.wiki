@@ -11,7 +11,7 @@ This class loads control table in file of Dynamixel item.
 This class includes functions(register, sync and bulk communication) for controlling Dynamixel using [Dynamixel SDK](https://github.com/ROBOTIS-GIT/DynamixelSDK).
 
 ## Dynamixel Workbench Class
-This class helps control Dynamixel with simple functions. It includes many example for Dynamixel users.
+This class helps control Dynamixel with simple functions. It includes many [examples](https://github.com/ROBOTIS-GIT/OpenCM9.04/wiki/DynamixelWorkbench_Examples) for Dynamixel users.
 
 ```C++
 class DynamixelWorkbench
