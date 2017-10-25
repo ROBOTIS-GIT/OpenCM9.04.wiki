@@ -1,18 +1,18 @@
-## 개요
-아두이노 IDE에는 기본적으로 SPI 라이브러리를 이용한 SD카드 제어 라이브러리가 포함되어 있다. OpenCM9.04는 기본 SD 라이브러리를 지원하고 있다. 
+## Overview
+The Arduino IDE includes an SD card control library using the SPI library. OpenCM 9.04 supports the default SD library.
 
-## 회로연결
+## Connection
 
-- OpenCM9.04 SPI 포트 
+- OpenCM9.04 SPI Port
 ![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/opencm9.04_9.png)
 
-- SD 카드 연결
+- SD Card Connection
 ![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/sdcard_bb.png)
 
 
 
-## 아두이노 코드
-SD라이브러리에서 cardInfo 예제이며 SD카드 초기화 후에 파일 리스트를 출력한다. OpenCM9.04의 SPI1을 사용하고 CS핀은 4번을 사용하는데 회로를 변경하면 해당 번호로 변경하면 된다.
+## Arduino code
+The cardInfo example from the SD library and displays the file list after initializing the SD card. OpenCM9.04 SPI1 is used, and CS pin is used as No. 4.
 
 ```C++
 // include the SD library:
