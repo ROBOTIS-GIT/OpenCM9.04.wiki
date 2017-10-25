@@ -15,17 +15,17 @@
 ![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows4.png)
 
 - Right-click on that device and select “Update Driver Software”.
-![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows5.png)
+![](http://support.robotis.com/en/images/software/opeccm_ide/opencm_ide_39.png)
 
 - Next select “Browse my computer for driver software”.
-![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows6.png)
+![](http://support.robotis.com/en/images/software/opeccm_ide/opencm_ide_40.png)
 
 - Click on “Browse” and select the directory that you unzipped above(ROBOTIS\drivers).
-![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows7.png)
+![](http://support.robotis.com/en/images/software/opeccm_ide/opencm_ide_41.png)
 
 - Click Next and the installation proceeds.
 If the USB driver is installed successfully, a message will appear that says “Windows has successfully updated your driver software” as shown below.
-![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows9.png)
+![](http://support.robotis.com/en/images/software/opeccm_ide/opencm_ide_42.png)
 
 - At this stage it is important to check in the Device Manager what COM Port number the ROBOTIS Virtual COM Port has just been installed as.
 Connecting to another USB port may change the COM Port number so if you connected to another port then check again and proceed to download.
