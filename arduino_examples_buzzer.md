@@ -1,14 +1,14 @@
-## 개요
-아두이노의 tone API를 이용하여 Buzzer 구동이 가능하다. Buzzer로 사용 가능한 핀은 OpenCM9.04의 모든 I/O 핀에서 가능하다.
+## Overview
+Buzzer can be driven using Arduino's tone API. Buzzer-enabled pins are available on all I / O pins in OpenCM 9.04.
 
 
-## 회로연결
+## Connection
 
 ![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/buzzer_bb.png)
 
 
-## 아두이노 코드
-아래 예제는 아두이노에서 제공하는 기본 tone예제에서 Buzzer핀만 변경한 것으로 Buzzer를 이용하여 멜로디를 연주한다. 
+## Arduino code
+The following example shows a change to the Buzzer pin in the basic tone example provided by Arduino, which uses the Buzzer to play the melody. 
 
 ```C++
 #include "pitches.h"
