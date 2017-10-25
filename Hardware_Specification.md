@@ -3,10 +3,10 @@
 ![](http://support.robotis.com/ko/images/product/auxdevice/controller/opencm9_04/9.04_map.jpg)
 
 **(1) Power Switch**
-   * 보드와 다이나믹셀 전원을 on/off하는 스위치 입니다. 단, USB 연결시 보드 전원은 on/off되지 않습니다.
+   * This switch turns the board and Dynamixel power on / off. However, the board power is not turned on / off when connecting USB..
 
 **(2) 직렬 배터리 소켓**
-   * LBS-04 리튬 이온 배터리 2개를 직렬 연결하는 커넥터 입니다. 배터리를 2개 직렬 연결한 상태에서 충전할 경우 쇼트위험이 있으므로 반드시 보드와 연결을 분리해서 충전해주세요.
+   * LBS-04 This connector connects two lithium-ion batteries in series. If you charge the battery with two batteries connected in series, there is a risk of a short circuit..
 
 
 ## Specification 
@@ -130,14 +130,14 @@ extern const Pin2PortMapArray g_Pin2PortMapArray[]=
 
 ## Recovery Mode
 
-- 잘못된 펌웨어를 다운로드하여 동작하지 않는 경우에 복구모드를 활용해서 강제로 다운로드 가능합니다.
-이렇게 정상 예제를 다운로드를 한번 하고 나면 복구가 되어서 다시 정상적인 다운로드가 됩니다.
+- If you download the wrong firmware and it does not work, you can force download using recovery mode.
+Once you have downloaded the normal example, it will be restored and you will be able to download it again..
 
-- OpenCM9.04의 User Button을 누른상태에서 USB 케이블로 PC와 직접 연결합니다. 다른 전원 소스는 모두 제거하고 오로지 User Button을 누른 채 USB로만 연결합니다.
+- While holding down the User Button of OpenCM9.04, connect directly to PC with USB cable. Remove all other power sources and connect only to USB while holding down the User Button.
 ![](http://support.robotis.com/ko/images/product/opencm/904/opencm9.04_26.jpg)
 
 
-- 아래 그림과 같이 복구모드로 진입할 경우 녹색 LED가 계속 켜진상태로 있습니다. 정상적으로 다운로드가 끝나면 보드가 리셋되면서 LED는 꺼집니다.
+- If you enter recovery mode as shown below, the green LED remains on. When the download is completed normally, the board is reset and the LED is turned off.
 ![](http://support.robotis.com/ko/images/product/opencm/904/opencm9.04restore2.jpg)
 
 
