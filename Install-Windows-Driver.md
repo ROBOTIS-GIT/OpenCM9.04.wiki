@@ -29,6 +29,7 @@ If the USB driver is installed successfully, a message will appear that says “
 
 - At this stage it is important to check in the Device Manager what COM Port number the ROBOTIS Virtual COM Port has just been installed as.
 Connecting to another USB port may change the COM Port number so if you connected to another port then check again and proceed to download.
-![](http://support.robotis.com/ko/images/product/opencm/os/opencm9.04_windows10.png)
+
+![](http://support.robotis.com/en/images/software/opeccm_ide/opencm_ide_43.png)
 
 
