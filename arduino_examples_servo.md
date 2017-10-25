@@ -1,8 +1,10 @@
-## 개요
-- Servo 라이브러리를 이용하여 RC에서 사용하는 RC용 서보를 구동한다. 
-- RC 서보용 라이브러리는 OpenCM9.04의 하드웨어 타이머를 사용하고 있으며 PWM 출력핀에 연결하여 사용 가능한다. 
-- A2 ~ D14핀이 PWM 출력 핀이다. 
-- Servo 라이브러리 사용시 하드웨어 타이머가 사용됨으로 하드웨어 타이머를 사용하는 다른 기능을 동시에는 사용 못하기 때문에 주의가 필요하다. 사용되는 하드웨어와 채널은 아래 리스트를 참고 한다.
+## Overview
+- Servo library is used to drive RC servo for RC. 
+- RC Servo Library uses OpenCM9.04 hardware timer and can be used by connecting to PWM output pin. 
+- A2 to D14 pins are PWM output pins. 
+- Be careful when using Servo library because other functions using hardware timer can not be used at the same time. 
+- See the list below for the hardware and channels used.
+
 ```C++
 {GPIOA, GPIO_PIN_0,   &hADC1,   ADC_CHANNEL_0 , &hTIM2 ,   TIM_CHANNEL_1, 2       },  // 2
 {GPIOA, GPIO_PIN_1,   &hADC1,   ADC_CHANNEL_1 , &hTIM2 ,   TIM_CHANNEL_2, 3       },  // 3
@@ -20,14 +22,14 @@
 {GPIOB, GPIO_PIN_9,   NULL,     NO_ADC        , &hTIM4 ,   TIM_CHANNEL_4, 14      },  // 14 LED
 ```
 
-## 회로연결
+## Connection
 
 ![](https://github.com/ROBOTIS-GIT/ROBOTIS-Documents/blob/master/wiki-images/OpenCM9.04/servo_bb.png)
 
 
 
-## 아두이노 코드
-Servo라이브러리 예제이며 OpenCM9.04의 A2핀을 사용한다. 입력 값의 범위는 0~180도이다. 
+## Arduino code
+This is an example of a Servo library and uses the A2 pin of OpenCM9.04. The range of the input value is 0 to 180 degrees.
 
 ```C++
 #include <Servo.h>
