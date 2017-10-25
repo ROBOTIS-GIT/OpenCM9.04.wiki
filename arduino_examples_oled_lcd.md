@@ -1,11 +1,11 @@
-## 개요
-0.96인치 OLED 단색 LCD이다. 128x64의 해상도를 가지고 있고 Adafruit_GFX_Library 라이브러리를 이용하여 제어한다. 
+## Overview
+It is a 0.96 inch OLED monochrome LCD. It has 128x64 resolution and is controlled using the Adafruit_GFX_Library library.
 
 ![](http://cdn3.volusion.com/btfzd.umflq/v/vspfiles/photos/AD304-2T.jpg?1471983103)
 
-## 회로연결
+## Connection
 
-OLED|OpenCM9.04|비고|
+OLED|OpenCM9.04|etc|
 ---|---|---|
 VCC|3.3V||
 GND|GND||
@@ -13,11 +13,11 @@ SCK|D24|I2C2|
 SDA|D25|I2C2|
 
 
-## 아두이노 코드
-MPU6050의 DMP 기능을 활성화 하고 50ms 마다 Roll/Pitch/Yaw값을 시리얼로 출력한다. 전체 소스코드는 아래 링크에서 다운받는다.
+## Arduino code
+Enable the DMP function of MPU6050 and output Roll / Pitch / Yaw value in serial every 50ms. The full source code is downloaded from the link below.
 
-- 라이브러리 다운로드 링크 
-  - 아래 2개의 라이브러리를 문서->Arduino->libraries 폴더에 복사하고 압축을 해제 한다.
+- Library download link
+  - Copy the following two libraries into the Document-> Arduino-> libraries folder and unzip them.
     - https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Adafruit_SSD1306/Adafruit_GFX_Library.zip
     - https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Adafruit_SSD1306/Adafruit_SSD1306.zip
 
