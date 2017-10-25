@@ -1,9 +1,9 @@
-## 개요
-MPU6050은 가속도 3축/자이로 3축으로 구성된 센서이다. MPU6050 내부에 DMP라는 전용 프로세서를 이용하면 Roll/Pitch/Yaw를 구하기 위한 센서퓨전 처리를 MPU6050 자체적으로 수행하기 때문에 빠른 처리가 가능한다. 
+## Overview
+The MPU6050 is a sensor consisting of three axes of acceleration / three axes of gyro. If a dedicated processor called DMP is used in the MPU6050, the MPU6050 performs sensor fusion processing for obtaining Roll / Pitch / Yaw.
 
-## 회로연결
+## Connection
 
-MPU6050|OpenCM9.04|비고|
+MPU6050|OpenCM9.04|etc|
 ---|---|---|
 VCC|5V||
 GND|GND||
@@ -12,10 +12,10 @@ SDA|D25|I2C2|
 INT|A2||
 
 
-## 아두이노 코드
-MPU6050의 DMP 기능을 활성화 하고 50ms 마다 Roll/Pitch/Yaw값을 시리얼로 출력한다. 전체 소스코드는 아래 링크에서 다운받는다.
+## Arduino code
+Enable the DMP function of MPU6050 and output Roll / Pitch / Yaw value in serial every 50ms. The full source code is downloaded from the link below.
 
-- 소스코드 다운로드 링크 
+- Source code download link
   - https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Exam_MPU6050.zip
 
 ```C++
