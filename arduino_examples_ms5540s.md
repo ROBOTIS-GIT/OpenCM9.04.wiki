@@ -1,9 +1,9 @@
-## 개요
-MS5540S는 수압을 측정할 수 있는 센서로 수압을 측정함으로써 물속에서 깊이를 계산할 수 있다. SPI통신을 이용한다. 
+## Overview
+The MS5540S is a sensor that can measure water pressure and can calculate the depth in water by measuring the water pressure. SPI communication is used. 
 
-## 회로연결
+## Connection
 
-MS5540S|OpenCM9.04|비고|
+MS5540S|OpenCM9.04|etc|
 ---|---|---|
 VCC|3.3V||
 GND|GND||
@@ -14,8 +14,8 @@ SCLK|A1|SCK|
 
 
 
-## 아두이노 코드
-OpenCM9.04의 SPI1을 사용하고 MS5540S 센서의 MCLK에는 32.768Khz의 클럭을 입력해야 한다. OpenCM9.04의 PWM 핀의 주파수를 조정할 수 있는 analogWriteFreq 함수를 사용하여 32.768Khz의 클럭을 발생 시킨다. 
+## Arduino code
+Use SPI1 of OpenCM9.04 and input the clock of 32.768Khz to MCLK of MS5540S sensor. The analogWriteFreq function, which can adjust the frequency of the PWM pin of OpenCM 9.04, generates a clock of 32.768 KHz.
 
 ```C++
 #include <SPI.h>
