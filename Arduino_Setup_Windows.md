@@ -15,7 +15,7 @@ Download the latest version of Arduino IDE from the official arduino homepage, a
 The Arduino IDE for Windows is available as an installation version and a compressed version, so you can install it using your preferred method.
 
 
-## Porting the OpenCR9.04 board to the Arduino IDE
+## Porting the OpenCM9.04 board to the Arduino IDE
 
 ### Preferences
 After Arduino IDE is run, click File → Preferences in the top menu of the IDE. When the Preferences window appears, copy and paste following link to the Additional Boards Manager URLs textbox. (This step may take about 20 min.)
