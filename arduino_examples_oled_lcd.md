@@ -14,15 +14,13 @@ SDA|D25|I2C2|
 
 
 ## Arduino code
-Enable the DMP function of MPU6050 and output Roll / Pitch / Yaw value in serial every 50ms. The full source code is downloaded from the link below.
 
 - Library download link
   - Copy the following two libraries into the Document-> Arduino-> libraries folder and unzip them.
     - https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Adafruit_SSD1306/Adafruit_GFX_Library.zip
     - https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Adafruit_SSD1306/Adafruit_SSD1306.zip
 
-- 소스코드 다운로드 링크
-  - 압축된 소스코드를 다운 받은 후에 압축을 해제하고 Arduino IDE에서 File->Open으로 스케치파일을 연다.
+- Source code download link
     - https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Adafruit_SSD1306/Exam_ssd1306_128x64_i2c.zip
 
 
@@ -405,6 +403,6 @@ void testscrolltext(void) {
 ```
 
 
-## 실행 결과 
+## Execution Result
 
 [![](https://github.com/ROBOTIS-GIT/OpenCM9.04/blob/master/arduino/opencm_arduino/examples/Adafruit_SSD1306/oled_test_result.png)](https://www.youtube.com/watch?v=0E4cu4GE17k)
