@@ -1,1 +1,1 @@
-Please following [ROBOTIS e-Manual wiki page](http://emanual.robotis.com/docs/en/parts/controller/opencm904/)
+Please follow [ROBOTIS e-Manual wiki page](http://emanual.robotis.com/docs/en/parts/controller/opencm904/)
